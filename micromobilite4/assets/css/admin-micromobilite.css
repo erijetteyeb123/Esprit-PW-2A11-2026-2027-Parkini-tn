@@ -1,0 +1,50 @@
+/* =====================================================================
+   Parkini TN - Module 6 Micro-mobilité (back office, complète admin.css)
+   ===================================================================== */
+
+/* Badges */
+.badge-velo{background:#e6f6ee;color:#1f7a4d}
+.badge-trottinette{background:#e3eefb;color:var(--blue)}
+.badge-disponible,.badge-terminee{background:#e6f6ee;color:#1f7a4d}
+.badge-loue,.badge-en_cours{background:#fff3dc;color:#a8690a}
+.badge-maintenance{background:#fdecea;color:var(--red)}
+.renter{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.renter strong{color:var(--text)}
+.price{color:#1f7a4d;font-weight:800}
+
+/* Jauge de batterie */
+.battery{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.battery .bar{width:54px;height:8px;border-radius:6px;background:#dbe3ec;overflow:hidden}
+.battery .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--green-2),var(--green))}
+.battery.mid .bar i{background:linear-gradient(90deg,#f5b041,#e69a1c)}
+.battery.low .bar i{background:linear-gradient(90deg,#e74c3c,#c0392b)}
+
+/* Filtres */
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end}
+.filters label{margin-top:0}
+.filters .actions{margin-top:0}
+.form.filters input,.form.filters select{background:#f6f9fc}
+
+/* Résumé et état vide */
+.summary{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:14px}
+.summary strong{color:var(--text)}
+.empty{margin:6px 0 0;padding:22px;text-align:center;color:var(--muted);border:1.5px dashed var(--border);border-radius:14px;background:#f6f9fc}
+
+/* Formulaire d'engin */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.form-grid .full{grid-column:1/-1}
+@media (max-width:700px){.form-grid{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.locked{padding:11px 13px;border:1.5px dashed var(--border);border-radius:11px;background:#f6f9fc;font-size:14px}
+
+/* Boutons dans les tableaux */
+td .btn{padding:6px 12px}
+.card-narrow{max-width:760px}
+
+/* Règles métiers : autonomie, retard de location, alertes */
+.autonomie{margin-top:3px;font-size:12px;color:var(--muted);font-weight:500}
+.badge-retard{background:var(--red);color:#fff}
+tr.row-retard,tbody tr.row-retard:hover{background:#fdecea}
+tr.row-retard td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.alert-list{margin:8px 0 0;padding-left:20px}
+.alert-list li{margin:3px 0}

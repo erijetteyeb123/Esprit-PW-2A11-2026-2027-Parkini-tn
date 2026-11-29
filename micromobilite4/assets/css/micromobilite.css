@@ -1,0 +1,67 @@
+/* =====================================================================
+   Parkini TN - Module 6 Micro-mobilité (complète front.css, même thème)
+   ===================================================================== */
+
+/* Cartes plus larges pour les tableaux */
+.container.xwide{width:min(1100px,calc(100% - 32px))}
+@media (max-width:600px){.container.xwide{width:calc(100% - 24px)}}
+
+/* Formulaire de filtre / recherche */
+.filters{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin:10px 0 6px}
+.filters.single{grid-template-columns:1fr auto}
+.filters label{margin-top:0}
+.filters button[type=submit]{width:auto;margin-top:0;padding:12px 26px}
+@media (max-width:700px){
+  .filters,.filters.single{grid-template-columns:1fr}
+  .filters button[type=submit]{width:100%}
+}
+
+/* Tableaux */
+.table-wrap{overflow-x:auto;margin-top:18px;border-radius:14px}
+.table-wrap table{margin-top:0;min-width:640px}
+.table-wrap th{width:auto;white-space:nowrap;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+.table-wrap td{vertical-align:middle}
+.empty{margin:22px 0 4px;padding:18px;text-align:center;color:var(--muted);
+  border:1.5px dashed var(--border);border-radius:14px;background:rgba(11,26,46,.3)}
+
+/* Boutons de petite taille (dans les tableaux) */
+.btn-sm,form button.btn-sm[type=submit]{width:auto;margin:0;padding:8px 18px;font-size:13px;border-radius:10px;box-shadow:none}
+.btn-sm:hover,form button.btn-sm[type=submit]:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(36,117,208,.45)}
+.inline-form{margin:0}
+.btn-disabled{display:inline-block;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;
+  background:rgba(224,90,77,.16);color:#ffb0a8}
+
+/* Badges de type et de statut */
+.badge-velo{background:rgba(57,184,121,.2);color:#9bf2c7}
+.badge-trottinette{background:rgba(47,140,240,.2);color:#9bc7fa}
+.badge-en_cours{background:rgba(245,176,65,.18);color:#f7c05c}
+.badge-terminee{background:rgba(57,184,121,.2);color:#9bf2c7}
+
+/* Jauge de batterie */
+.battery{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.battery .bar{width:54px;height:8px;border-radius:6px;background:#162b47;overflow:hidden}
+.battery .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--green-2),var(--green))}
+.battery.mid .bar i{background:linear-gradient(90deg,#f5b041,#e69a1c)}
+.battery.low .bar i{background:linear-gradient(90deg,#e74c3c,#c0392b)}
+
+/* Détails d'un engin (page de location) */
+.engin-details{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:18px 0 4px;padding:16px 18px;
+  background:rgba(11,26,46,.45);border:1px solid var(--border);border-radius:14px}
+.engin-details dt{color:var(--muted);font-size:13px;font-weight:600}
+.engin-details dd{margin:0;font-weight:600}
+.price{color:var(--green-2);font-weight:800}
+
+/* Statuts d'un engin + nom du locataire */
+.badge-disponible{background:rgba(57,184,121,.2);color:#9bf2c7}
+.badge-loue{background:rgba(245,176,65,.18);color:#f7c05c}
+.renter{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.renter strong{color:#fff}
+
+/* Champ en erreur (sans validation HTML5) */
+select.has-error,select.has-error:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(224,90,77,.18)}
+
+/* Règles métiers : autonomie et locations en retard */
+.autonomie{margin-top:3px;font-size:12px;color:var(--muted);font-weight:500}
+.badge-retard{background:rgba(224,90,77,.28);color:#ffb0a8}
+.table-wrap tr.row-retard td{background:rgba(224,90,77,.12)}
+.table-wrap tr.row-retard td:first-child{box-shadow:inset 4px 0 0 var(--red)}
