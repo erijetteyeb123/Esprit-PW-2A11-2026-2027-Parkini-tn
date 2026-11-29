@@ -25,7 +25,9 @@ header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-in
 
 // 4. Contrôleur
 require_once __DIR__ . '/controllers/AuthController.php';
+require_once __DIR__ . '/controllers/AbonnementController.php';
 $authController = new AuthController();
+$abonnementController = new AbonnementController();
 
 // 5. Routage
 $action = $_GET['action'] ?? 'home';
@@ -104,6 +106,68 @@ switch ($action) {
         $totalRegular = $authController->countByRole('user');
         require __DIR__ . '/views/admin_space.php';
         break;
+
+    case 'formules':
+        AuthController::requireAuth();
+        $abonnementController->expireOldSubscriptions();
+        $formules = $abonnementController->getFormules(($_SESSION['role'] ?? '') !== 'admin');
+        $mesAbonnements = $abonnementController->getAbonnements((int) $_SESSION['user_id']);
+        $csrfToken = $abonnementController->getCsrfToken();
+        $errors = [];
+        if (isset($_GET['subscribed'])) $success = 'Votre abonnement a bien été créé.';
+        require __DIR__ . '/views/formules.php';
+        break;
+
+    case 'souscrire':
+        AuthController::requireRole('user');
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Méthode non autorisée.'); }
+        $errors = $abonnementController->souscrire($_POST, (int) $_SESSION['user_id']);
+        if (!$errors) { header('Location: index.php?action=formules&subscribed=1'); exit; }
+        $formules = $abonnementController->getFormules(true);
+        $mesAbonnements = $abonnementController->getAbonnements((int) $_SESSION['user_id']);
+        $csrfToken = $abonnementController->getCsrfToken();
+        require __DIR__ . '/views/formules.php';
+        break;
+
+    case 'admin_abonnements':
+        AuthController::requireRole('admin');
+        $user = $authController->findById((int) $_SESSION['user_id']);
+        $csrfToken = $abonnementController->getCsrfToken();
+        $errors = [];
+        $formules = $abonnementController->getFormules();
+        $abonnements = $abonnementController->getAbonnements();
+        $editFormule = isset($_GET['edit']) ? $abonnementController->getFormule((int) $_GET['edit']) : null;
+        require __DIR__ . '/views/admin_abonnements.php';
+        break;
+
+    case 'formule_save':
+        AuthController::requireRole('admin');
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Méthode non autorisée.'); }
+        $id = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : null;
+        $errors = $abonnementController->saveFormule($_POST, $id);
+        if (!$errors) { header('Location: index.php?action=admin_abonnements&saved=1'); exit; }
+        $user = $authController->findById((int) $_SESSION['user_id']);
+        $csrfToken = $abonnementController->getCsrfToken(); $formules = $abonnementController->getFormules();
+        $abonnements = $abonnementController->getAbonnements(); $editFormule = $id ? $abonnementController->getFormule($id) : null;
+        require __DIR__ . '/views/admin_abonnements.php';
+        break;
+
+    case 'formule_delete':
+        AuthController::requireRole('admin');
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Méthode non autorisée.'); }
+        $errors = $abonnementController->deleteFormule($_POST, (int) ($_POST['id'] ?? 0));
+        if (!$errors) { header('Location: index.php?action=admin_abonnements&deleted=1'); exit; }
+        $user = $authController->findById((int) $_SESSION['user_id']); $csrfToken = $abonnementController->getCsrfToken();
+        $formules = $abonnementController->getFormules(); $abonnements = $abonnementController->getAbonnements(); $editFormule = null;
+        require __DIR__ . '/views/admin_abonnements.php';
+        break;
+
+    case 'abonnement_statut':
+        AuthController::requireRole('admin');
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit('Méthode non autorisée.'); }
+        $errors = $abonnementController->updateStatut($_POST, (int) ($_POST['id'] ?? 0));
+        if (!$errors) { header('Location: index.php?action=admin_abonnements&status_updated=1'); exit; }
+        header('Location: index.php?action=admin_abonnements&error=1'); exit;
 
     default:
         http_response_code(404);

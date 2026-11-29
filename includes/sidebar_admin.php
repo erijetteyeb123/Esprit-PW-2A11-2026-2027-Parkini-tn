@@ -5,6 +5,7 @@ $activePage = $activePage ?? 'dashboard'; ?>
   <nav>
     <a href="index.php?action=admin" class="<?= $activePage === 'dashboard' ? 'active' : '' ?>">Dashboard</a>
     <a href="index.php?action=admin" class="<?= $activePage === 'users' ? 'active' : '' ?>">Users</a>
+    <a href="index.php?action=admin_abonnements" class="<?= $activePage === 'abonnements' ? 'active' : '' ?>">Abonnements</a>
     <a href="index.php?action=dashboard">Back to frontoffice</a>
   </nav>
   <div class="sidebar-footer">
