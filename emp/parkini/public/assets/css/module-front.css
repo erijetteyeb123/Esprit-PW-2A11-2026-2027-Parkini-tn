@@ -1,0 +1,8 @@
+/* Compléments frontoffice – Module Employés & Plannings (ne modifie pas front.css) */
+.plan-table th{width:auto}
+.table-wrap{overflow-x:auto;margin-top:6px}
+.plan-table{min-width:460px}
+.badge-user{background:rgba(47,140,240,.2);color:#9bc7fa}
+.badge-ok{background:rgba(57,184,121,.2);color:#9bf2c7}
+.badge-ko{background:rgba(192,57,43,.22);color:#ffb0a8}
+.badge-warn{background:rgba(245,176,65,.2);color:#f7d08a}

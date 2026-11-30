@@ -1,0 +1,9 @@
+/* Compléments backoffice – Module Employés & Plannings (ne modifie pas admin.css) */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media (max-width:600px){.grid-2{grid-template-columns:1fr}}
+.badge-ok{background:#e6f6ee;color:#1f7a4d}
+.badge-warn{background:#fff4dd;color:#9a6a00}
+.badge-ko{background:#fdecea;color:#c0392b}
+.search-input,.filters input,.filters select{padding:8px 12px;border:1.5px solid var(--border);border-radius:10px;font:inherit;font-size:13px;background:#f6f9fc;color:var(--text)}
+.filters{display:inline-flex;gap:8px;flex-wrap:wrap}
+td small{color:var(--muted)}
