@@ -1,0 +1,61 @@
+/* Parkini TN - assistant flottant (chatbot) */
+.pk-chat{--pk-navy:#0f2a4a;--pk-navy2:#173b66;--pk-blue:#2475d0;--pk-green:#39b879;--pk-text:#f2f7fd;--pk-muted:#b8cce2;
+  position:fixed;left:clamp(12px,2.5vw,24px);right:auto;bottom:clamp(12px,2.5vw,24px);z-index:900;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14.5px;line-height:1.45}
+.pk-chat *{box-sizing:border-box}
+.pk-chat-fab{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;color:#06210f;font-weight:700;font-size:14px;padding:13px 18px;border-radius:999px;
+  background:linear-gradient(135deg,#4fe0a0,#39b879);box-shadow:0 10px 30px rgba(2,10,24,.5);transition:transform .2s,box-shadow .2s}
+.pk-chat-fab:hover,.pk-chat-fab:focus-visible{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 36px rgba(2,10,24,.6);outline:none}
+.pk-chat-fab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pk-chat.open .pk-chat-fab{display:none}
+.pk-chat-panel{display:flex;flex-direction:column;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 40px));
+  background:#0e2038;color:var(--pk-text);border:1px solid rgba(130,175,225,.3);border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(2,10,24,.65);
+  animation:pkPop .22s ease both}
+.pk-chat-panel[hidden]{display:none}
+@keyframes pkPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.pk-chat-head{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px;background:linear-gradient(135deg,var(--pk-navy2),var(--pk-navy));border-bottom:1px solid rgba(130,175,225,.25)}
+.pk-chat-title{display:flex;align-items:center;gap:8px;flex:1;min-width:0;white-space:nowrap}
+.pk-chat-dot{width:9px;height:9px;border-radius:50%;background:#4fe0a0;box-shadow:0 0 0 3px rgba(79,224,160,.25)}
+.pk-chat-lang{display:flex;gap:3px}
+.pk-chat-lang button{border:1px solid rgba(130,175,225,.35);background:transparent;color:var(--pk-muted);font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:8px;cursor:pointer}
+.pk-chat-lang button.on{background:var(--pk-green);color:#06210f;border-color:var(--pk-green)}
+.pk-chat-close{border:0;background:transparent;color:var(--pk-text);font-size:26px;line-height:1;cursor:pointer;padding:0 6px}
+.pk-chat-close:hover{color:#4fe0a0}
+.pk-chat-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.pk-msg{max-width:88%;padding:9px 13px;border-radius:14px;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-line}
+.pk-msg.bot{align-self:flex-start;background:rgba(36,117,208,.22);border:1px solid rgba(130,175,225,.25);border-bottom-left-radius:4px}
+.pk-msg.me{align-self:flex-end;background:var(--pk-green);color:#06210f;font-weight:600;border-bottom-right-radius:4px}
+.pk-links{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}
+.pk-links a{display:inline-block;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--pk-blue);transition:background .2s}
+.pk-links a:hover,.pk-links a:focus-visible{background:#2f8cf0}
+.pk-typing{align-self:flex-start;display:flex;gap:4px;padding:10px 14px;background:rgba(36,117,208,.22);border-radius:14px}
+.pk-typing i{width:6px;height:6px;border-radius:50%;background:var(--pk-muted);animation:pkDot 1s infinite ease-in-out}
+.pk-typing i:nth-child(2){animation-delay:.15s}.pk-typing i:nth-child(3){animation-delay:.3s}
+@keyframes pkDot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.pk-chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid rgba(130,175,225,.2);max-height:96px;overflow-y:auto}
+.pk-chat-chips button{border:1px solid rgba(130,175,225,.4);background:rgba(24,52,86,.5);color:var(--pk-text);font-size:12.5px;padding:5px 10px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
+.pk-chat-chips button:hover,.pk-chat-chips button:focus-visible{background:var(--pk-blue);border-color:var(--pk-blue);outline:none}
+.pk-chat-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid rgba(130,175,225,.2);background:#0b1a2e}
+.pk-chat-form input{flex:1;min-width:0;padding:10px 14px;border-radius:999px;border:1px solid rgba(130,175,225,.35);background:#0f2744;color:#fff;font-size:14.5px;font-family:inherit}
+.pk-chat-form input::placeholder{color:#8fa8c4}
+.pk-chat-form input:focus{outline:2px solid var(--pk-blue);border-color:transparent}
+.pk-chat-form button{border:0;width:42px;height:42px;border-radius:50%;background:var(--pk-green);color:#06210f;font-size:17px;cursor:pointer}
+.pk-chat-form button:hover{background:#4fe0a0}
+@media (max-width:520px){
+  .pk-chat{left:8px;right:auto;bottom:8px}
+  .pk-chat-panel{width:calc(100vw - 16px);height:min(78vh,560px)}
+  .pk-chat-fab-label{display:none}
+  .pk-chat-fab{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){.pk-chat-panel,.pk-typing i{animation:none}.pk-chat-fab{transition:none}.pk-chat-body{scroll-behavior:auto}}
+@media print{.pk-chat{display:none}}
+
+/* BackOffice : la barre latérale (250 px) occupe le bas à gauche (profil / déconnexion) : l'assistant se place juste à droite de celle-ci */
+@media (min-width:901px){.pk-chat[data-admin="1"]{left:calc(250px + clamp(12px,2.5vw,24px))}}
+
+/* Le formulaire du chat reprenait les styles globaux « form input / form button[type=submit] » (champ étroit, bouton pleine largeur) : on les neutralise ici */
+.pk-chat .pk-chat-form{flex-direction:row;align-items:center}
+.pk-chat .pk-chat-form input[type=text]{flex:1 1 auto;width:auto;min-width:0;height:42px;margin:0;padding:0 14px;border-radius:999px;border:1px solid rgba(130,175,225,.35)!important;background:#0f2744!important;background-image:none!important;box-shadow:none!important;color:#fff;font-size:14.5px}
+.pk-chat .pk-chat-form input[type=text]:focus{outline:2px solid var(--pk-blue);border-color:transparent!important}
+.pk-chat .pk-chat-form button[type=submit]{flex:0 0 42px;width:42px;min-width:42px;height:42px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--pk-green);color:#06210f;box-shadow:none;text-shadow:none;font-size:17px;filter:none;transform:none}
+.pk-chat .pk-chat-form button[type=submit]:hover{background:#4fe0a0;transform:none;box-shadow:none;filter:none}
+.pk-chat .pk-chat-form button[type=submit]::after{display:none}
