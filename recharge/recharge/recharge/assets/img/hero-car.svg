@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="Car">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b97ff"/><stop offset="1" stop-color="#1b5ba5"/></linearGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#6aa9e6"/></linearGradient>
+    <radialGradient id="lt" cx="0" cy="0.5" r="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="260" cy="196" rx="210" ry="14" fill="#000" opacity=".35"/>
+  <path d="M470 128 L620 96 L620 168 Z" fill="url(#lt)"/>
+  <path d="M40 150c0-14 6-24 18-28l36-14c10-26 28-42 56-42h98c26 0 44 12 62 36l22 8c34 4 60 8 70 22 6 8 8 18 8 30v18H40z" fill="url(#b)"/>
+  <path d="M120 112c8-18 20-30 40-30h90l8 36H112z" fill="url(#gl)"/>
+  <path d="M270 82h20c18 0 30 12 46 36h-66z" fill="url(#gl)"/>
+  <path d="M60 148h400" stroke="#173B66" stroke-opacity=".25" stroke-width="3"/>
+  <rect x="456" y="130" width="22" height="12" rx="5" fill="#fff6c8"/>
+  <rect x="42" y="130" width="14" height="12" rx="5" fill="#e63946"/>
+  <g><circle cx="130" cy="170" r="30" fill="#14233a"/><circle cx="130" cy="170" r="15" fill="#c9d6e6"/><circle cx="130" cy="170" r="5" fill="#14233a"/></g>
+  <g><circle cx="390" cy="170" r="30" fill="#14233a"/><circle cx="390" cy="170" r="15" fill="#c9d6e6"/><circle cx="390" cy="170" r="5" fill="#14233a"/></g>
+</svg>
