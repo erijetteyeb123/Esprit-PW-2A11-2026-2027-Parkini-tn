@@ -1,0 +1,72 @@
+/* Module Forum & Communauté : complète front.css / admin.css (même thème) */
+.forum-list{display:grid;gap:14px;margin-top:14px}
+.forum-card{padding:18px 20px;border:1px solid rgba(130,175,225,.3);border-radius:14px;background:rgba(255,255,255,.05)}
+.forum-card h2{margin:8px 0;font-size:18px}
+.forum-card h2 a{color:inherit;text-decoration:none}.forum-card h2 a:hover{text-decoration:underline}
+.forum-card p{margin:0 0 10px;color:inherit;opacity:.85}
+.forum-full h1{margin:10px 0 12px}
+.forum-body{line-height:1.65;margin-bottom:14px;overflow-wrap:anywhere}
+.forum-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;opacity:.85}
+.forum-meta form{margin-left:auto}
+.forum-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.forum-actions form{margin:0}
+.forum-title{margin:26px 0 10px}
+.comment{padding:12px 16px;border-left:3px solid #2f8cf0;border-radius:0 10px 10px 0;background:rgba(255,255,255,.05);margin-bottom:10px}
+.comment p{margin:6px 0 0;overflow-wrap:anywhere}
+.comment-form{margin-top:18px}
+.form textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border,#d6e0ec);border-radius:10px;font:inherit;resize:vertical;box-sizing:border-box}
+.form textarea.has-error{border-color:#c0392b}
+.link-btn{background:none;border:0;padding:0;margin:0;width:auto;color:#ff8c80;font:inherit;font-size:13px;cursor:pointer;box-shadow:none}
+.badge-cat{background:#e3eefb;color:#1b5ba5}
+.badge-publie{background:#e6f6ee;color:#1f7a4d}.badge-masque{background:#fdecea;color:#c0392b}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap}.row-actions form{margin:0}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:20px}
+.stat-row .card{display:flex;flex-direction:column;gap:4px}.stat-row strong{font-size:28px}.stat-row .muted{color:var(--muted,#6b7d93);font-size:13px}
+
+/* Réactions façon Facebook */
+.react{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0;padding-top:10px;border-top:1px solid rgba(130,175,225,.25)}
+.react-sum{display:flex;align-items:center;gap:2px;font-size:15px}.react-sum b{font-size:13px;margin-left:6px;font-weight:600;opacity:.85}
+.react-form{position:relative;margin:0}
+.react-main{width:auto;margin:0;padding:7px 16px;border-radius:99px;border:1px solid rgba(130,175,225,.45);background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:none}
+.react-main:hover{background:rgba(47,140,240,.15)}.react-main.on{background:rgba(47,140,240,.22);border-color:#2f8cf0}
+.react-pop{position:absolute;left:0;bottom:100%;padding-bottom:8px;display:flex;gap:4px;opacity:0;visibility:hidden;transform:translateY(8px) scale(.9);transform-origin:left bottom;transition:opacity .18s,transform .18s,visibility .18s;z-index:20}
+.react-form:hover .react-pop,.react-form:focus-within .react-pop{opacity:1;visibility:visible;transform:none}
+.react-pop button{width:auto;margin:0;padding:6px 7px;border:0;background:none;box-shadow:none;font-size:25px;line-height:1;cursor:pointer;transition:transform .15s}
+.react-pop button:hover{transform:translateY(-6px) scale(1.35)}.react-pop button.sel{transform:scale(1.2);filter:drop-shadow(0 2px 2px rgba(47,140,240,.8))}
+
+/* popup : emojis dans des cercles, sans fond blanc (style Facebook) */
+.react .react-pop{gap:8px;padding:0 0 10px}
+.react .react-pop button{width:46px!important;height:46px;padding:0!important;margin:0;border-radius:50%!important;
+  background:rgba(14,32,58,.96)!important;background-image:none!important;border:1.5px solid rgba(130,175,225,.45)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.45)!important;font-size:25px;line-height:1;display:flex;align-items:center;justify-content:center;
+  transition:transform .15s,border-color .15s}
+.react .react-pop button:hover,.react .react-pop button:focus-visible{transform:translateY(-8px) scale(1.25);border-color:#4fe0a0!important}
+.react .react-pop button.sel{border-color:#2f8cf0!important;background:rgba(47,140,240,.35)!important;transform:scale(1.1);filter:none}
+
+/* ===== Liens et boutons du forum (thème sombre) ===== */
+.forum a:not(.btn){color:#8cc8ff;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s,color .2s}
+.forum a:not(.btn):hover,.forum a:not(.btn):focus-visible{color:#b8defc;background-size:100% 2px}
+.forum .forum-card h2 a{color:#fff}
+.forum .link-more,.forum .link-back{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.forum .link-more i,.forum .link-back i{font-style:normal;transition:transform .2s}
+.forum .link-more:hover i{transform:translateX(5px)}.forum .link-back:hover i{transform:translateX(-5px)}
+
+.forum .btn,.forum .form button[type=submit],.forum .filters button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;margin:0;padding:11px 24px;
+  border-radius:999px;border:1.5px solid transparent;font:inherit;font-size:14.5px;font-weight:700;letter-spacing:.2px;text-decoration:none;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .2s,border-color .2s,color .2s}
+.forum .btn:active,.forum .form button[type=submit]:active{transform:scale(.97)}
+.forum .btn.btn-primary,.forum .form button[type=submit],.forum .filters button[type=submit]{background:linear-gradient(135deg,#2475D0,#0f7f5c)!important;color:#fff!important;
+  box-shadow:0 6px 18px rgba(36,117,208,.4)}
+.forum .btn.btn-primary:hover,.forum .form button[type=submit]:hover,.forum .filters button[type=submit]:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(36,117,208,.55)}
+.forum .btn.btn-light{background:transparent!important;color:#cfe3fa!important;border-color:rgba(130,175,225,.55)}
+.forum .btn.btn-light:hover{background:rgba(140,200,255,.12)!important;border-color:#4fe0a0;transform:translateY(-2px)}
+.forum .btn.btn-danger{background:transparent!important;color:#ffb0a8!important;border-color:rgba(255,140,128,.6)}
+.forum .btn.btn-danger:hover{background:#c0392b!important;color:#fff!important;border-color:#c0392b;transform:translateY(-2px);box-shadow:0 8px 20px rgba(192,57,43,.45)}
+.forum .btn:focus-visible,.forum .form button:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+.forum .form .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.forum p>.btn-primary{margin:6px 0}
+
+/* bouton J'aime */
+.forum .react .react-main{background:rgba(255,255,255,.06)!important;background-image:none!important;color:#e8f0fb!important;border:1.5px solid rgba(130,175,225,.5)!important;box-shadow:none!important;border-radius:999px!important;padding:8px 20px!important;font-weight:700}
+.forum .react .react-main:hover{background:rgba(47,140,240,.2)!important;border-color:#2f8cf0!important;transform:translateY(-2px)}
+.forum .react .react-main.on{background:linear-gradient(135deg,#2475D0,#1b5aa8)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 6px 16px rgba(36,117,208,.45)!important}
+.forum .react-main span{display:inline-block;transition:transform .2s}.forum .react-main:hover span{transform:scale(1.3) rotate(-8deg)}

@@ -1,0 +1,10 @@
+/* Animation 3D des cartes : entrée en flip + inclinaison qui suit la souris + reflet lumineux */
+.tilt3d{position:relative;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;
+  animation:flip3d .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 90ms) backwards}
+.tilt3d::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 55%)}
+.tilt3d.is-tilting{box-shadow:0 26px 50px rgba(0,0,0,.45),0 0 0 1px rgba(130,175,225,.35)}
+.tilt3d.is-tilting::after{opacity:1}
+.tilt3d :is(h2,h3,.pc-head){transform:translateZ(26px)}
+@keyframes flip3d{from{opacity:0;transform:perspective(900px) rotateX(-65deg) translateY(36px) scale(.94)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.tilt3d{animation:none}.tilt3d :is(h2,h3,.pc-head){transform:none}}

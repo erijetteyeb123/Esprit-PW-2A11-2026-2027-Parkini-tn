@@ -1,0 +1,92 @@
+.tools{display:flex;align-items:center;gap:10px}
+.tools.float{position:fixed;top:12px;right:12px;z-index:300}
+.tools button{margin:0;padding:0;border:1px solid rgba(130,175,225,.5);cursor:pointer;box-shadow:none;transform:none;transition:background .3s,box-shadow .3s}
+.tools .theme-btn{position:relative;width:60px;height:32px;border-radius:99px;background:#0f2a4a}
+.theme-btn i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;box-shadow:inset -7px -5px 0 #dfe9f7;transition:transform .35s,background .35s,box-shadow .35s}
+.tools .theme-btn.light{background:#8fd0ff}
+.theme-btn.light i{transform:translateX(28px);background:#ffc93c;box-shadow:0 0 10px #ffc93c}
+.tools .torch-btn{width:36px;height:36px;border-radius:50%;background:#173B66;font-size:17px}
+.tools .torch-btn.on{background:#ffd86b;box-shadow:0 0 18px 4px rgba(255,216,107,.7)}
+.torch-beam{position:fixed;inset:0;z-index:2000;pointer-events:none;background:radial-gradient(circle 170px at var(--x,50%) var(--y,40%),rgba(255,230,150,.12) 0,transparent 55%,rgba(0,0,0,.93) 100%)}
+.torch-beam[hidden]{display:none}
+html.inv{filter:invert(.93) hue-rotate(180deg)}
+html.inv img,html.inv video,html.inv .sidebar,html.inv .leaflet-container,html.inv .torch-beam{filter:invert(1) hue-rotate(180deg)}
+html.inv .sidebar img,html.inv .leaflet-container img{filter:none}
+html.inv .bg-video{display:none}
+html.inv:not(.adm){background:#eef3f9}
+html.inv.adm{background:#1a1510}
+/* pages de recharge (admin) : mêmes styles que le reste */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.form-grid .full{grid-column:1/-1}
+.modal[aria-hidden]:not(.open){display:none}
+.modal-confirm .modal-box{width:min(440px,100%);text-align:center;padding:30px 28px 24px}
+.modal-confirm p{margin:0 0 22px;color:#51627a}.modal-confirm .actions{display:flex;justify-content:center;gap:12px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-sub{color:var(--muted)}
+.confirm-icon svg{width:42px;height:42px;fill:none;stroke:#c0392b;stroke-width:2}
+.btn-danger-solid{background:#c0392b;color:#fff}
+.tools .lang-btn{height:32px;padding:0 12px;border-radius:99px;background:#173B66;color:#fff;width:auto;font-size:13px}
+.tools .lang-btn{display:flex;align-items:center;gap:3px;height:34px;padding:0 4px 0 9px;background:#0f2a4a}
+.tools .lang-btn:hover{box-shadow:0 0 0 3px rgba(79,224,160,.3)}
+.lang-btn svg{width:17px;height:17px;margin-right:3px;fill:none;stroke:#4fe0a0;stroke-width:1.7}
+.lang-btn span{padding:3px 8px;border-radius:99px;font-weight:700;font-size:12px;color:#b8cce2}
+.lang-btn span.on{background:#4fe0a0;color:#06210f}
+.btn{white-space:nowrap}
+.btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn-green{background:linear-gradient(135deg,#4fe0a0,#2ea56b);border-color:transparent;color:#05210f}
+/* sidebar admin : défile au lieu de couper le fond quand il y a beaucoup de liens */
+.admin-wrapper .sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.admin-wrapper .sidebar-footer{flex-shrink:0;padding-bottom:14px}
+.admin-wrapper .sidebar nav{flex-shrink:0}
+@media (max-height:900px){.admin-wrapper .sidebar{padding-top:14px}.admin-wrapper .sidebar .brand{padding-bottom:10px;margin-bottom:8px}.admin-wrapper .sidebar nav{gap:2px}.admin-wrapper .sidebar nav a{padding:9px 14px}}
+
+/* ===== Accessibilité (A11y) ===== */
+:focus-visible{outline:3px solid #ffbf47;outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:3000;background:#4fe0a0;color:#06210f;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+/* contraste : texte blanc sur fond bleu >= 4.5:1 */
+.btn-primary{background:linear-gradient(135deg,#2475D0,#1b5aa8)!important;color:#fff!important}
+.badge-cat{color:#14497f}.link-btn{color:#ffb0a8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== Navbar : liens regroupés en menus déroulants, sur une seule ligne ===== */
+nav .links{flex-wrap:nowrap}
+nav .links>a,nav .links summary{white-space:nowrap}
+nav .links a{padding:9px 12px}
+.nav-group{position:relative}
+.nav-group summary{list-style:none;cursor:pointer;color:#e4eefb;font-size:14px;font-weight:500;padding:9px 12px;border-radius:999px;display:flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.nav-group summary::-webkit-details-marker{display:none}
+.nav-group summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.nav-group[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.nav-group summary:hover,.nav-group[open] summary{background:rgba(255,255,255,.1);color:#fff}
+.nav-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:210px;padding:8px;display:flex;flex-direction:column;gap:2px;border-radius:16px;
+  background:rgba(8,20,38,.97);border:1px solid rgba(130,175,225,.3);box-shadow:0 18px 40px rgba(0,0,0,.5);animation:navdrop .18s ease-out;z-index:200}
+.nav-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+nav .links .nav-menu a{display:block;border-radius:10px;padding:10px 14px;font-size:14px}
+nav .links .nav-menu a::after{display:none}
+@keyframes navdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nav-avatar{white-space:nowrap}
+@media (max-width:1180px){nav .links a{padding:8px 9px;font-size:13px}.nav-group summary{padding:8px 9px;font-size:13px}}
+@media (max-width:900px){
+  .nav-group{width:100%}
+  .nav-group summary{justify-content:center;font-size:16px;padding:14px;background:rgba(255,255,255,.06)}
+  .nav-menu{position:static;min-width:0;margin-top:4px;box-shadow:none;border:0;background:rgba(255,255,255,.04);animation:none}
+  nav .links .nav-menu a{text-align:center}
+}
+@media (max-width:900px){nav .links.open{max-height:80vh;overflow-y:auto}}
+
+/* ===== Liens du site public : fini le bleu par défaut illisible sur fond sombre ===== */
+html:not(.adm) body a:where(:not([class])){color:#8cc8ff;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s,color .2s}
+html:not(.adm) body a:where(:not([class])):hover,html:not(.adm) body a:where(:not([class])):focus-visible{color:#b8defc;background-size:100% 2px}
+html:not(.adm) body a:where(:not([class])):visited{color:#c7b8ff}
+/* disponibilité des engins sur les cartes de parking : puce cliquable */
+.pc-meta a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;
+  color:#7ff0c0;background:rgba(79,224,160,.12);border:1px solid rgba(79,224,160,.4);transition:transform .18s,background .2s,box-shadow .2s}
+.pc-meta a::before{content:"🚲"}
+.pc-meta a::after{content:"→";transition:transform .2s}
+.pc-meta a:hover,.pc-meta a:focus-visible{background:rgba(79,224,160,.24);transform:translateY(-2px);box-shadow:0 6px 16px rgba(79,224,160,.25)}
+.pc-meta a:hover::after{transform:translateX(4px)}
+
+/* aperçu du plan des parkings : position fixe dans la fenêtre (placé par parking-preview.js) */
+.pk-preview{position:fixed!important;left:0;top:0;right:auto!important;bottom:auto!important;transform:none!important;margin:0;pointer-events:none;z-index:5000;opacity:0;visibility:hidden}
+.pk-preview{width:min(310px,calc(100vw - 32px))!important;padding:8px!important}
+.pk-preview .pk-prev-title{font-size:12.5px}.pk-preview .pk-prev-note{font-size:11px}
+.pk-preview.is-open{opacity:1;visibility:visible}
