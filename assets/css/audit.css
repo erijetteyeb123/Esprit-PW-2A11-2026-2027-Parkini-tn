@@ -1,0 +1,32 @@
+/* Module Audit & Entretien : styles ajoutés (front sombre / back clair) */
+.container.xwide{width:min(1040px,calc(100% - 32px))}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.data-table{min-width:640px}.data-table th{width:auto}
+td.empty{text-align:center;padding:26px;opacity:.75}
+.filters-front{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.filters-front input[type=search],.filters-front select{flex:1;min-width:180px;margin:0}
+.filters-front button.btn-cta{width:auto;margin:0;padding:11px 22px}
+.filters-front input[type=search],input[type=date],input[type=number],textarea{width:100%;padding:12px 14px;font:inherit;font-size:14.5px;color:var(--text,#e8f0fb);background:rgba(11,26,46,.52);border:1.5px solid var(--border,rgba(130,175,225,.3));border-radius:12px;box-sizing:border-box}
+.filters-front input[type=search]{width:auto}
+.filters-front select option{color:#173B66}
+textarea{resize:vertical}
+input.has-error,textarea.has-error,select.has-error{border-color:#c0392b}
+.badge-ok{background:rgba(57,184,121,.2);color:#9bf2c7}.badge-ko{background:rgba(192,57,43,.22);color:#ffb0a8}
+.badge-progress{background:rgba(245,176,65,.2);color:#f7d08a}.badge-planned{background:rgba(47,140,240,.2);color:#9bc7fa}
+.audit-item{margin-top:14px;padding:14px 16px;border:1px solid rgba(130,175,225,.3);border-radius:14px;background:rgba(255,255,255,.04)}
+.audit-item p{margin:8px 0 0;font-size:14px}.audit-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.audit-score{margin-left:auto;font-weight:800;color:#4fe0a0}
+.audit-actions{display:flex;gap:16px;align-items:center;margin-top:10px}.audit-actions form{margin:0}
+.audit-actions form button[type=submit]{width:auto;margin:0;padding:6px 14px;font-size:13px}
+/* backoffice (clair) */
+.admin-wrapper .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.admin-wrapper .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.admin-wrapper .filters input[type=search],.admin-wrapper .filters select{padding:9px 12px;border:1.5px solid var(--border,#d6e0ec);border-radius:10px;font:inherit;font-size:13px;background:#f6f9fc;color:var(--text,#1b2a3d)}
+.admin-wrapper .filters input[type=search]{flex:1;min-width:200px}
+.admin-wrapper .form textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border,#d6e0ec);border-radius:11px;font-size:14px;color:var(--text,#1b2a3d);background:#f6f9fc}
+.admin-wrapper .form input[type=date],.admin-wrapper .form input[type=number]{background:#f6f9fc;color:var(--text,#1b2a3d);border:1.5px solid var(--border,#d6e0ec)}
+.admin-wrapper .badge-ok{background:#e6f6ee;color:#1f7a4d}.admin-wrapper .badge-ko{background:#fdecea;color:#c0392b}
+.admin-wrapper .badge-progress{background:#fff4de;color:#8a5600}.admin-wrapper .badge-planned{background:#e3eefb;color:#14497f}
+.admin-wrapper .muted{color:var(--muted,#51647c);font-size:12.5px}
+.admin-wrapper td.empty{color:var(--muted,#51647c)}
+.plain-link{color:#2475d0;text-decoration:none}.plain-link:hover{text-decoration:underline}
+@media (max-width:600px){.admin-wrapper .form-row{grid-template-columns:1fr}}
