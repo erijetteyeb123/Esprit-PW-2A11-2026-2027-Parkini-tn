@@ -1,7 +1,0 @@
-/* Bouton « son on/off » (assets/js/click-sound.js) */
-.sound-toggle{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:42px;height:42px;padding:0;margin:0;border:0;border-radius:50%;background:#17375e;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,42,74,.35);opacity:.85;transition:transform .2s,opacity .2s,background .2s}
-.sound-toggle:hover{background:#17375e;opacity:1;transform:translateY(-2px)}
-.sound-toggle[aria-pressed="false"],.sound-toggle[aria-pressed="false"]:hover{background:#6b7c93}
-.sound-toggle:focus-visible{outline:3px solid #39B879;outline-offset:2px}
-.sound-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:reduce){.sound-toggle{transition:none}}

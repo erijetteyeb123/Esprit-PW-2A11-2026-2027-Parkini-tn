@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Parkini TN">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8cf0"/><stop offset="1" stop-color="#1b5ba5"/></linearGradient></defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <path d="M22 48V16h13.5c7.2 0 11.5 4.3 11.5 10.4S42.700 36.800 35.500 36.800H29.500V48z M29.500 22.500v8.300h5.600c2.800 0 4.500-1.600 4.500-4.200s-1.700-4.100-4.500-4.100z" fill="#fff" fill-rule="evenodd"/>
-  <circle cx="49" cy="49" r="7" fill="#39B879" stroke="#fff" stroke-width="3"/>
-</svg>
