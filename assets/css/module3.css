@@ -1,0 +1,192 @@
+/* Module 3 - Parkings & Réservations (utilisé par le front ET le back) */
+.badge.st-ouvert,.badge.st-active,.badge.pay-paye{background:rgba(57,184,121,.2);color:#1f7a4d}
+.badge.st-complet,.badge.pay-en_attente{background:rgba(240,170,40,.22);color:#9a6400}
+.badge.st-ferme,.badge.st-annulee,.badge.pay-rembourse{background:rgba(192,57,43,.2);color:#b03a2e}
+.badge.st-terminee{background:rgba(47,140,240,.2);color:#1f5fa8}
+.estimate{margin:14px 0 0;font-weight:700;color:#1f7a4d;min-height:1.2em}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters input,.filters select{padding:9px 12px;border:1.5px solid #dbe3ec;border-radius:10px;font:inherit;background:#f6f9fc}
+.form input[type=datetime-local]{width:100%;padding:11px 13px;border:1.5px solid #dbe3ec;border-radius:11px;font:inherit;background:#f6f9fc;color:inherit}
+form.inline{display:inline}
+
+/* Frontoffice */
+.container.xwide{width:min(1080px,calc(100% - 32px))}
+input[type=datetime-local]{width:100%;padding:13px 14px;border-radius:12px;font:inherit;color:#fff;border:1.5px solid rgba(130,175,225,.3);background:rgba(15,35,62,.55);color-scheme:dark}
+input[type=datetime-local].has-error{border-color:#e05a4d}
+.filters-front{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.filters-front input[type=text]{flex:1 1 220px;width:auto}
+.filters-front .check{display:flex;align-items:center;gap:8px;margin:0;font-weight:500}
+.filters-front .check input{width:auto}
+.parking-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:18px}
+.parking-card{padding:20px;border-radius:16px;background:rgba(15,35,62,.55);border:1px solid rgba(130,175,225,.25);display:flex;flex-direction:column;gap:6px}
+.parking-card h3{margin:0;font-size:18px}
+.pc-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pc-addr{margin:0;color:#9fb6d3;font-size:13.5px}
+.pc-meta,.pc-rating{margin:0;font-size:14px}
+.pc-rating{color:#ffd166}
+.parking-card .btn-cta{margin-top:10px;align-self:flex-start}
+.table-scroll{overflow-x:auto}
+.resa-table th{width:auto}
+.btn-mini{padding:7px 13px;border-radius:10px;border:0;background:#2f8cf0;color:#fff;font-weight:700;cursor:pointer;font:inherit;font-size:13px}
+.btn-mini.danger{background:#c0392b}
+.review-form{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
+.review-form select,.review-form input[type=text]{width:auto;min-width:90px;padding:7px 9px;font-size:13px;margin:0}
+.review-form .field-error{flex-basis:100%}
+
+/* ---------- Listes déroulantes : texte des <option> en noir (lisible sur le fond blanc de la liste) ---------- */
+select option,select optgroup{color:#000;background:#fff}
+select option:disabled{color:#6b7280}
+select option[value=""]{color:#000}
+
+/* ---------- Messages de succès : disparition automatique (voir assets/js/flash.js) ---------- */
+.alert{transition:opacity .45s ease,transform .45s ease,max-height .45s ease,margin .45s ease,padding .45s ease}
+.alert.alert-hiding{animation:none!important;opacity:0!important;transform:translateY(-8px)!important;max-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden;border-width:0}
+
+/* ---------- Fenêtre modale (formulaire d'ajout dans la même page) ---------- */
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,22,40,.62);backdrop-filter:blur(3px);animation:modalFade .2s ease both}
+.modal[hidden]{display:none}
+.modal-box{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;color:#1b2a3d;border-radius:16px;padding:24px 26px;box-shadow:0 24px 60px rgba(5,15,30,.45);animation:modalPop .25s cubic-bezier(.2,.9,.3,1.2) both}
+.modal-box h2{margin:0 0 14px}
+.modal-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;color:#5d7189;cursor:pointer}
+.modal-close:hover{background:#eef3f9;color:#1b2a3d}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+@keyframes modalPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.modal,.modal-box{animation:none}.alert{transition:none}}
+
+/* ---------- Reçu + QR code ---------- */
+.receipt-wrap{display:flex;justify-content:center;padding:10px 0 30px}
+.receipt{width:min(460px,100%);background:#fff;color:#1b2a3d;border-radius:16px;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(5,15,30,.35);font-size:14px}
+.receipt h1{margin:0;font-size:22px;color:#0f2a4a;text-align:center}
+.receipt .r-sub{margin:2px 0 14px;text-align:center;color:#5d7189;font-size:13px}
+.receipt .r-status{display:block;width:max-content;margin:0 auto 14px;padding:5px 14px;border-radius:999px;font-weight:700;font-size:13px}
+.receipt .r-status.ok{background:rgba(57,184,121,.2);color:#1f7a4d}
+.receipt .r-status.warn{background:rgba(240,170,40,.22);color:#9a6400}
+.receipt .r-status.bad{background:rgba(192,57,43,.18);color:#b03a2e}
+.receipt dl{margin:0;border-top:1px dashed #c9d6e4}
+.receipt dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed #c9d6e4}
+.receipt dt{color:#5d7189}
+.receipt dd{margin:0;font-weight:600;text-align:right}
+.receipt .r-total dd{font-size:18px;color:#0f2a4a}
+.receipt .r-qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.receipt .r-qr svg{width:190px;height:190px;border:1px solid #dbe3ec;border-radius:10px;padding:8px;background:#fff}
+.receipt .r-qr small{color:#5d7189;text-align:center}
+.receipt .r-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+@media print{
+  body{background:#fff!important}
+  .bg-video,.topnav,.skip-link,.r-actions,footer,.sidebar,.topbar,.sidebar-overlay{display:none!important}
+  .receipt-wrap{padding:0}.receipt{box-shadow:none;width:100%}
+}
+a.btn-mini{display:inline-block;text-decoration:none;margin:0 6px 4px 0}
+.receipt h1{text-shadow:none}
+.receipt dl,.receipt dt,.receipt dd{text-shadow:none}
+
+/* ---------- Fenêtre de confirmation (remplace confirm()) ---------- */
+.confirm-modal{z-index:1100}
+.confirm-box{width:min(420px,100%);text-align:center;padding:28px 26px 22px}
+.confirm-box h2{margin:12px 0 6px;font-size:19px}
+.cf-icon{width:52px;height:52px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;background:rgba(240,170,40,.2);color:#9a6400}
+.cf-msg{margin:0 0 20px;color:#5d7189;font-size:14.5px}
+.cf-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cf-btn{min-width:120px;padding:11px 18px;border-radius:11px;border:1.5px solid #dbe3ec;background:#fff;color:#173B66;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.cf-btn:hover{background:#eef3f9;transform:translateY(-1px)}
+.cf-btn.cf-ok{background:#2475d0;border-color:#2475d0;color:#fff}
+.cf-btn.cf-ok:hover{background:#1c63b3}
+.cf-btn.cf-ok.danger{background:#c0392b;border-color:#c0392b}
+.cf-btn.cf-ok.danger:hover{background:#a93226}
+.cf-btn:focus-visible{outline:3px solid #4fe0a0;outline-offset:2px}
+
+/* ---------- Plan graphique du parking (page de réservation + guidage) ---------- */
+.container.xwide.resa-page{width:min(1080px,calc(100% - 32px))}
+.resa-page #reservation-form>input:not([type=hidden]),.resa-page #reservation-form>select{max-width:640px}
+.plan-section{margin:16px 0 8px}
+.plan-section[hidden]{display:none}
+.plan-help{margin:0 0 6px;font-size:14px;color:#c9d9ee}
+.plan-legend{display:flex;gap:20px;flex-wrap:wrap;margin:8px 0 10px;font-size:13.5px}
+.plan-legend span{display:inline-flex;align-items:center;gap:8px}
+.plan-legend img{display:block;width:16px;height:27px;border-radius:2px}
+.plan-canvas{width:100%;overflow-x:auto;border-radius:14px;border:1px solid rgba(130,175,225,.3);background:rgba(15,35,62,.55);-webkit-overflow-scrolling:touch}
+.plan-svg{display:block;width:100%;min-width:680px;height:auto}
+.plan-info{margin:10px 0 0;font-size:14px;min-height:1.4em}
+.plan-info .btn-mini{margin-left:4px}
+.plan-notice{color:#ffd166;font-weight:700}
+.guide-summary{margin:6px 0 4px;font-size:15px}
+.guide-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.plan-slot{outline:none}
+.plan-slot.is-free{cursor:pointer}
+.plan-slot.is-taken{cursor:not-allowed}
+.plan-ring{display:none;fill:none;stroke-width:4}
+.plan-slot.is-free:hover .plan-ring{display:block;stroke:#8fd8ff}
+.plan-slot:focus-visible .plan-ring{display:block;stroke:#fff}
+.plan-slot.is-selected .plan-ring,.plan-slot.is-selected:hover .plan-ring{display:block;stroke:#39b879;stroke-width:5}
+.plan-slot.is-guide .plan-ring{display:block;stroke:#ffc933;stroke-width:5}
+.plan-label{font:700 17px "Segoe UI",Arial,sans-serif;fill:#101828;pointer-events:none;user-select:none;-webkit-user-select:none}
+.plan-label.on-color{fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.5);stroke-width:2.5px}
+.route-line{stroke:#009DFF;fill:none;animation:none;transition:none;filter:none}   /* chemin : trait simple, aucune animation */
+@media print{.plan-section{break-inside:avoid}}
+
+/* ---------- Date + Heure : deux champs indépendants sur la même ligne ---------- */
+.dt-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;max-width:640px;align-items:end}
+.dt-col{min-width:0}
+.dt-row input[type=date],.dt-row input[type=time]{width:100%;height:48px;box-sizing:border-box;padding:0 14px;border-radius:12px;font:inherit;color:#fff;border:1.5px solid rgba(130,175,225,.3);background:rgba(15,35,62,.55);color-scheme:dark}
+.dt-row input[type=date].has-error,.dt-row input[type=time].has-error{border-color:#e05a4d}
+@media (max-width:360px){.dt-row{gap:8px}.dt-row input[type=date],.dt-row input[type=time]{padding:0 8px}}
+
+/* ---------- Paiement (page pay) ---------- */
+.alert-warning{background:rgba(240,170,40,.18);color:#ffd9a0;border-color:#f0aa28}
+.receipt .alert-warning{background:rgba(240,170,40,.18);color:#7a4f00}
+.receipt .alert-error{background:rgba(192,57,43,.14);color:#a93226}
+.pay-box .pay-lead{margin:0 0 14px;text-align:center;font-size:14.5px;line-height:1.45}
+.pay-box .pay-hold{margin:14px 0 10px;font-size:14px;color:#5d7189;text-align:center}
+.pay-box .pay-btn{width:100%;max-width:340px}
+.pay-box .pay-secure{margin:8px 0 0;font-size:12.5px;color:#5d7189;text-align:center;line-height:1.4}
+.pay-box .pay-url,.receipt .r-qr .pay-url{word-break:break-word;font-size:11px;white-space:pre-line;text-align:center}
+.pay-box .pay-warn{color:#9a6400;font-weight:600}
+.pay-box code{background:#eef3f9;padding:1px 5px;border-radius:5px}
+.r-qr .pay-warn{max-width:340px}
+/* ---------- Paiement VIRTUEL : badge, formulaire de carte, succès, reçu ---------- */
+.pay-box .vp-tag{display:block;width:max-content;margin:0 auto 12px;padding:3px 12px;border-radius:999px;border:1.5px solid #2475d0;color:#2475d0;font-size:11.5px;font-weight:800;letter-spacing:1.2px}
+.pay-box .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pay-box .vp-success{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 14px;padding:14px 12px;border-radius:14px;background:rgba(57,184,121,.16);color:#1f7a4d;text-align:center}
+.pay-box .vp-success strong{font-size:19px;letter-spacing:.8px}
+.pay-box .vp-success span{font-size:13.5px}
+.pay-box .vp-check{width:42px;height:42px;border-radius:50%;background:#39b879;color:#fff;font-size:24px;font-weight:800;line-height:42px;margin-bottom:6px}
+.pay-box .vp-receipt{margin-top:16px;padding:12px 14px 6px;border:1.5px dashed #9fc3ea;border-radius:12px;background:#f6f9fc}
+.pay-box .vp-receipt h2{margin:0 0 4px;font-size:15px;color:#0f2a4a;text-align:center}
+.pay-box .vp-receipt dl{border-top:0}
+.pay-box .vp-receipt dl div:last-child{border-bottom:0}
+.pay-box .vp-note{margin:6px 0 8px;font-size:12px;color:#5d7189;text-align:center}
+.pay-box .vp-form{margin-top:16px;padding-top:6px;border-top:1px dashed #c9d6e4}
+.pay-box .vp-demo{margin:10px 0 2px;padding:9px 12px;border-radius:10px;background:rgba(240,170,40,.18);color:#7a4f00;font-size:13px;font-weight:600;text-align:center;line-height:1.4}
+.pay-box .vp-field{min-width:0}
+.pay-box .vp-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pay-box .vp-form label{color:#2b3f57;margin:12px 0 5px;font-size:13px}
+.pay-box .vp-form input[type=text],.pay-box .vp-form input[type=password]{width:100%;box-sizing:border-box;padding:12px 13px;font:inherit;font-size:15px;color:#fff;-webkit-text-fill-color:#fff;caret-color:#fff;background:#12304f;border:1.5px solid #2f5b8f;border-radius:11px}   /* texte saisi BLANC sur champ bleu foncé */
+.pay-box .vp-form input::placeholder{color:#8fa8c4;-webkit-text-fill-color:#8fa8c4}
+.pay-box .vp-form input:hover{border-color:#5f93cf}
+.pay-box .vp-form input:focus{outline:none;border-color:#4fa0ff;background:#17406b;box-shadow:0 0 0 4px rgba(47,140,240,.28);transform:none}
+/* saisie automatique du navigateur : garde le texte blanc sur fond foncé (sinon fond jaune + texte noir) */
+.pay-box .vp-form input:-webkit-autofill,.pay-box .vp-form input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px #12304f inset;box-shadow:0 0 0 1000px #12304f inset}
+.pay-box .vp-form input.has-error,.pay-box .vp-form input.has-error:focus{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.pay-box .vp-form .field-error{color:#b03a2e}
+.pay-box .vp-brand{margin-left:6px;font-size:12px;font-weight:800;color:#2475d0}
+.pay-box .vp-form .pay-btn{display:flex;width:100%;max-width:none;margin-top:18px}
+.pay-box .vp-form .pay-btn:disabled{opacity:.7;cursor:wait;transform:none}
+.pay-box .qr-link{display:block;text-decoration:none;border-radius:10px}
+.pay-box .qr-link:focus-visible{outline:3px solid #4fe0a0;outline-offset:3px}
+.receipt .r-qr.qr-text svg{max-width:100%;height:auto;padding:0}   /* la taille est fixée par assets/js/qrcode.js (QR_PX_PER_MODULE) ; la zone blanche de 4 modules est déjà dans le SVG */
+@media (max-width:380px){.pay-box .vp-row{grid-template-columns:1fr}}
+@media print{.pay-box .vp-form,.pay-box .r-qr .btn-mini{display:none!important}}
+
+
+/* ---------- Aperçu du plan du parking au survol de la carte (page Parkings) ---------- */
+.parking-card{position:relative}
+.parking-card:hover,.parking-card:focus-within{z-index:40}
+.pk-preview{position:absolute;left:50%;bottom:calc(100% + 12px);width:min(440px,calc(100vw - 32px));padding:10px;border-radius:14px;background:rgba(10,24,44,.97);border:1px solid rgba(130,175,225,.45);box-shadow:0 18px 50px rgba(0,0,0,.55);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate(calc(-50% + var(--pk-dx,0px)),8px);transition:opacity .18s,transform .18s,visibility .18s}
+.pk-preview.pk-below{bottom:auto;top:calc(100% + 12px)}
+.parking-card:hover .pk-preview,.parking-card:focus-within .pk-preview{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--pk-dx,0px)),0)}
+.pk-prev-title{margin:2px 0 8px;font-size:13.5px;font-weight:700;color:#fff}
+.pk-preview svg{display:block;width:100%;height:auto;border-radius:8px}
+.pk-prev-note{margin-top:6px;font-size:11.5px;color:#9fb6d3}
+@media print{.pk-preview{display:none!important}}

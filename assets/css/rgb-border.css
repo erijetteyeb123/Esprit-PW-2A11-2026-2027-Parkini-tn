@@ -1,0 +1,58 @@
+/* Parkini TN - bordures RGB animées (cartes + champs + boutons de formulaire)
+   Chargé APRÈS front.css / admin.css (includes/head.php) : il remplace seulement les bordures.
+   Une seule animation (l'angle --rgb-angle sur <html>) fait tourner toutes les bordures ensemble. */
+
+@property --rgb-angle { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@keyframes rgb-spin { to { --rgb-angle: 360deg; } }
+
+:root {
+  --rgb-speed: 5s;   /* durée d'un tour complet (plus petit = plus rapide) */
+  --rgb-gradient: conic-gradient(from var(--rgb-angle), #ff2d55, #ff9f0a, #ffd60a, #30d158, #0a84ff, #bf5af2, #ff2d55);
+  --rgb-field-bg: #0c1d33;          /* fond des champs (front, thème sombre) */
+  --rgb-field-bg-focus: #102846;
+  --rgb-btn-bg: #10294a;            /* fond des boutons secondaires */
+  animation: rgb-spin var(--rgb-speed) linear infinite;
+}
+.admin-wrapper { --rgb-field-bg: #f6f9fc; --rgb-field-bg-focus: #ffffff; --rgb-btn-bg: #ffffff; }
+
+/* ---------- Cartes (login, register, profil... et formulaires du back office) ---------- */
+.container::before,
+.card:has(> form.form)::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: var(--rgb-gradient); opacity: 1;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* halo lumineux qui suit la bordure */
+.container::after,
+.card:has(> form.form)::after {
+  content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 3px; pointer-events: none; z-index: -1;
+  background: var(--rgb-gradient); filter: blur(12px); opacity: .5;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.card:has(> form.form) { overflow: visible; border-color: transparent; }
+
+/* ---------- Champs : input / select / file (sauf états erreur ou validé : couleurs conservées) ---------- */
+form input:is([type=text],[type=email],[type=password],[type=file],[type=search],[type=tel],[type=number]):not(.has-error):not(.is-valid):not(.is-invalid),
+form select:not(.has-error):not(.is-valid):not(.is-invalid) {
+  border-color: transparent;
+  background: linear-gradient(var(--rgb-field-bg), var(--rgb-field-bg)) padding-box, var(--rgb-gradient) border-box;
+  background-origin: border-box;
+}
+form input:is([type=text],[type=email],[type=password],[type=file],[type=search],[type=tel],[type=number]):not(.has-error):not(.is-valid):not(.is-invalid):focus,
+form select:not(.has-error):not(.is-valid):not(.is-invalid):focus {
+  background: linear-gradient(var(--rgb-field-bg-focus), var(--rgb-field-bg-focus)) padding-box, var(--rgb-gradient) border-box;
+  background-origin: border-box;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .08), 0 0 18px rgba(10, 132, 255, .35);
+}
+
+/* ---------- Boutons secondaires / clairs dans un formulaire ---------- */
+form .btn-secondary, form button.btn-secondary[type=submit], form .btn-light {
+  border-color: transparent;
+  background: linear-gradient(var(--rgb-btn-bg), var(--rgb-btn-bg)) padding-box, var(--rgb-gradient) border-box;
+  background-origin: border-box;
+}
+
+/* Mouvement réduit : on garde les couleurs, sans rotation */
+@media (prefers-reduced-motion: reduce) { :root { animation: none; } }
